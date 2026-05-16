@@ -1,0 +1,15 @@
+[project]
+name = "mini-cc"
+version = "0.1.0"
+description = "A minimal Claude Code-style CLI agent for learning Agent development"
+requires-python = ">=3.10"
+dependencies = [
+    "openai>=1.0.0",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
