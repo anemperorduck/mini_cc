@@ -3,6 +3,8 @@
 from src.tools import files
 from src.tools import bash
 
+# 这里声明“模型能看到哪些工具、每个工具需要哪些参数”。
+# 这些 schema 会原样传给 Chat Completions API 的 tools 参数。
 TOOLS = [
     {
         "type": "function",
@@ -101,6 +103,7 @@ TOOLS = [
 READ_ONLY_TOOLS = {"read_file", "grep", "glob_tool"}
 WRITE_TOOLS = {"write_file", "edit_file", "bash"}
 
+# 工具名到实际 Python 函数的映射；模型只会返回字符串 name，执行时靠它找到函数。
 TOOL_FUNCTIONS = {
     "read_file": files.read_file,
     "write_file": files.write_file,
@@ -117,6 +120,7 @@ def execute_tool(name: str, params: dict) -> str:
     if fn is None:
         return f"Error: unknown tool '{name}'"
     try:
+        # **params 会把模型传来的 JSON 参数展开成函数关键字参数。
         return fn(**params)
     except TypeError as e:
         return f"Error: invalid parameters for {name}: {e}"

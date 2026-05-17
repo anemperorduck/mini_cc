@@ -17,6 +17,7 @@ Rules:
 
 class ContextStore:
     def __init__(self, token_budget: int = 8000):
+        # messages 就是每次发给模型的完整上下文，第一条必须是系统提示。
         self.messages: list[dict] = [{"role": "system", "content": SYSTEM_PROMPT}]
         self.token_budget = token_budget
         self.round_count = 0
@@ -25,12 +26,15 @@ class ContextStore:
             tool_calls: list[dict] | None = None,
             tool_call_id: str | None = None,
             name: str | None = None) -> None:
+        # 统一构造 OpenAI/DeepSeek 聊天消息；不同 role 会带不同字段。
         msg = {"role": role}
         if content is not None:
             msg["content"] = content
         if tool_calls is not None:
+            # assistant 发起的工具调用列表。
             msg["tool_calls"] = tool_calls
         if tool_call_id is not None:
+            # tool 消息必须指明它回应的是哪一次工具调用。
             msg["tool_call_id"] = tool_call_id
         if name is not None:
             msg["name"] = name
@@ -39,6 +43,7 @@ class ContextStore:
             self.round_count += 1
 
     def estimate_tokens(self) -> int:
+        # 简化版 token 估算：用 JSON 字符长度乘系数，避免引入 tokenizer 依赖。
         raw = json.dumps(self.messages, ensure_ascii=False)
         return int(len(raw) * 0.5)
 
@@ -49,7 +54,7 @@ class ContextStore:
         """Trim middle rounds. Returns True if anything was trimmed."""
         if len(self.messages) <= 15:
             return False
-        # keep system + first 2 rounds + last 6 rounds
+        # 保留：系统提示 + 最早 2 轮 + 最近 6 轮；中间旧消息丢弃。
         keep_first = 1 + 2 * 3  # system + 2 rounds (user + assistant + optional tool msgs)
         keep_last = 6 * 3       # last 6 rounds
         if len(self.messages) <= keep_first + keep_last:

@@ -21,6 +21,7 @@ BANNER = r"""
 def main():
     print(BANNER)
     try:
+        # Agent 会初始化 API 客户端和上下文存储；如果环境变量缺失，会在这里启动失败。
         agent = Agent()
     except RuntimeError as e:
         print(f"Startup error: {e}")
@@ -38,7 +39,7 @@ def main():
         if not user_input:
             continue
 
-        # Built-in commands
+        # 这些斜杠命令由 REPL 自己处理，不会发送给模型。
         if user_input == "/exit":
             print("Goodbye.")
             break
@@ -61,7 +62,7 @@ def main():
             print("  Type anything else to chat with the agent.")
             continue
 
-        # Agent handles the rest
+        # 普通自然语言请求交给 Agent；Agent 内部可能会调用工具、改文件或跑命令。
         try:
             response = agent.run(user_input)
         except KeyboardInterrupt:
