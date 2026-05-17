@@ -42,7 +42,7 @@ tools/
 - Python >= 3.10, managed with `uv`
 - Single dependency: `openai` (for API client)
 - API key: `DEEPSEEK_API_KEY` env var (set in `.env`)
-- Model: `DEEPSEEK_MODEL` env var (default: `deepseek-chat`)
+- Model: `DEEPSEEK_MODEL` env var (default: `deepseek-v4-flash`)
 
 ## Running
 
