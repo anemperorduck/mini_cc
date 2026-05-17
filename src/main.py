@@ -1,13 +1,22 @@
 """REPL entry point for mini-cc agent."""
 
 import sys
+from pathlib import Path
+
+# 兼容两种启动方式：
+# 1. 推荐：uv run python -m src.main
+# 2. 直接：uv run python .\src\main.py
+# 第二种方式会把 src/ 当成 sys.path 起点，导致 import src.agent 失败；
+# 所以这里手动把项目根目录加入导入路径。
+if __package__ is None or __package__ == "":
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.agent import Agent
 from src.plan_mode import plan_state
 
 BANNER = r"""
   ╔══════════════════════════════════════╗
-  ║        mini-cc  │  Claude Code Demo  ║
+  ║     mini-cc     │  Claude Code Demo  ║
   ║  DeepSeek-powered CLI coding agent   ║
   ╠══════════════════════════════════════╣
   ║  /plan <desc>  Enter plan mode       ║

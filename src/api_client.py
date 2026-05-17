@@ -1,11 +1,18 @@
 """DeepSeek API client via OpenAI-compatible interface."""
 
 import os
+from pathlib import Path
+
 from openai import OpenAI
+from dotenv import load_dotenv
 
 
 class DeepSeekClient:
     def __init__(self):
+        # Python 不会自动读取 .env；先用 python-dotenv 加载项目根目录的配置。
+        env_path = Path(__file__).resolve().parents[1] / ".env"
+        load_dotenv(env_path)
+
         # DeepSeek 提供 OpenAI 兼容接口，所以这里直接复用 openai.OpenAI 客户端。
         api_key = os.environ.get("DEEPSEEK_API_KEY", "")
         if not api_key:

@@ -12,7 +12,7 @@ export DEEPSEEK_API_KEY="sk-your-key-here"
 uv sync
 
 # 3. Run
-uv run python src/main.py
+uv run python -m src.main
 ```
 
 ## Usage
@@ -28,13 +28,13 @@ uv run python src/main.py
 
 ## Commands
 
-| Command | Description |
-|---------|-------------|
-| `/plan <desc>` | Enter plan mode (read-only research) |
-| `/execute` | Exit plan mode, resume normal operation |
-| `/exit` | Quit |
-| `/help` | Show help |
-| Ctrl+C | Interrupt current action |
+| Command        | Description                             |
+| -------------- | --------------------------------------- |
+| `/plan <desc>` | Enter plan mode (read-only research)    |
+| `/execute`     | Exit plan mode, resume normal operation |
+| `/exit`        | Quit                                    |
+| `/help`        | Show help                               |
+| Ctrl+C         | Interrupt current action                |
 
 ## Architecture
 
